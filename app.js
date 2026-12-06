@@ -13,3 +13,9 @@
 Обработка неподдерживаемых валют
 Если хотя бы одна из переданных валют не найдена среди поддерживаемых, функция возвращает 0. Это означает, что конвертация не была выполнена.
 */
+
+function convertCurrency(summ = "", currencyFrom = "RUB", currencyTo = "USD") {
+  const RUBLES_RATE = 1;
+  const DOLLARS_RATES = 85;
+  const EUROS_RATES = 96;
+}
