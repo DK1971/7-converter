@@ -23,7 +23,7 @@ function convertCurrency(
   const RUB_RATE = 1;
   const USD_RATE = 85;
   const EUR_RATE = 96;
-  const UNKNOWN_CURRENCY = 0;
+  const UNKNOWN_CURRENCY = null;
 
   // 1. Определяем курс исходной валюты
   let fromRate;
@@ -64,5 +64,5 @@ console.log(convertCurrency(8500, "RUB", "USD")); // 100
 console.log(convertCurrency(100, "USD", "RUB")); // 8500
 console.log(convertCurrency(100, "EUR", "USD")); // 112.94117647058823
 console.log(convertCurrency(500, "EUR", "EUR")); // 500
-console.log(convertCurrency(1000, "RUB", "GBP")); // 0 (неизвестная целевая)
-console.log(convertCurrency(1000, "CNY", "USD")); // 0 (неизвестная исходная)
+console.log(convertCurrency(1000, "RUB", "GBP")); // null (неизвестная целевая)
+console.log(convertCurrency(1000, "CNY", "USD")); // null (неизвестная исходная)
