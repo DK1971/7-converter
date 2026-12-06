@@ -58,3 +58,11 @@ function convertCurrency(
   const amountInRubles = amount * fromRate;
   return amountInRubles / toRate;
 }
+
+// Тестирование разных наборов
+console.log(convertCurrency(8500, "RUB", "USD")); // 100
+console.log(convertCurrency(100, "USD", "RUB")); // 8500
+console.log(convertCurrency(100, "EUR", "USD")); // 112.94117647058823
+console.log(convertCurrency(500, "EUR", "EUR")); // 500
+console.log(convertCurrency(1000, "RUB", "GBP")); // 0 (неизвестная целевая)
+console.log(convertCurrency(1000, "CNY", "USD")); // 0 (неизвестная исходная)
