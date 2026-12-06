@@ -14,8 +14,47 @@
 Если хотя бы одна из переданных валют не найдена среди поддерживаемых, функция возвращает 0. Это означает, что конвертация не была выполнена.
 */
 
-function convertCurrency(summ = "", currencyFrom = "RUB", currencyTo = "USD") {
-  const RUBLES_RATE = 1;
-  const DOLLARS_RATES = 85;
-  const EUROS_RATES = 96;
+function convertCurrency(
+  amount = 1000,
+  currencyFrom = "RUB",
+  currencyTo = "USD",
+) {
+  // Задаём курсы конвертации для трех базовых валют
+  const RUB_RATE = 1;
+  const USD_RATE = 85;
+  const EUR_RATE = 96;
+  const UNKNOWN_CURRENCY = 0;
+
+  // 1. Определяем курс исходной валюты
+  let fromRate;
+  if (currencyFrom === "RUB") {
+    fromRate = RUB_RATE;
+  } else if (currencyFrom === "USD") {
+    fromRate = USD_RATE;
+  } else if (currencyFrom === "EUR") {
+    fromRate = EUR_RATE;
+  } else {
+    return UNKNOWN_CURRENCY; // Неизвестная исходная валюта
+  }
+
+  // 2. Определяем курс целевой валюты
+  let toRate;
+  if (currencyTo === "RUB") {
+    toRate = RUB_RATE;
+  } else if (currencyTo === "USD") {
+    toRate = USD_RATE;
+  } else if (currencyTo === "EUR") {
+    toRate = EUR_RATE;
+  } else {
+    return UNKNOWN_CURRENCY; // Неизвестная целевая валюта
+  }
+
+  // 3. Если валюты одинаковые — возвращаем исходную сумму
+  if (currencyFrom === currencyTo) {
+    return amount;
+  }
+
+  // 4. Переводим сначала в рубли, затем в целевую валюту
+  const amountInRubles = amount * fromRate;
+  return amountInRubles / toRate;
 }
